@@ -38,7 +38,7 @@ builder.Services.AddAuthentication("Bearer")
     });
 // -----------------------------------
 
-// [THÊM MỚI] Cấu hình Port linh hoạt cho Render
+// Cấu hình Port cho Render
 var port = Environment.GetEnvironmentVariable("PORT") ?? "5042";
 builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 
@@ -50,10 +50,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-// Kích hoạt xác thực và phân quyền (Phải đặt trước UseCors và MapControllers)
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.UseCors("AllowAll");
 app.MapControllers();
 
@@ -62,10 +60,9 @@ using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     
-    // [THÊM MỚI] Tự động tạo Database nếu chưa có khi vừa deploy lên Render
-    context.Database.Migrate();
+    context.Database.Migrate(); 
 
-    // TẠO USER MẶC ĐỊNH (Để test chức năng đặt hàng)
+    // TẠO USER MẶC ĐỊNH
     if (!context.Users.Any())
     {
         var defaultUser = new User { Id = 1, Username = "guest", PasswordHash = "123", Role = "Customer" };
@@ -85,12 +82,11 @@ using (var scope = app.Services.CreateScope())
 
         var products = new List<Product>
         {
-            // --- 5 SẢN PHẨM CŨ ---
             new Product { 
                 Name = "Laptop ASUS ROG Strix G15", 
                 Description = "Intel Core i7, RTX 3060", 
                 Price = 25000000, 
-                ImageUrl = "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=600&auto=format&fit=crop", 
+                ImageUrl = "https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=600&auto=format&fit=crop", 
                 Stock = 10, 
                 CategoryId = catLaptop.Id,
                 Specifications = "CPU: Intel Core i7-12700H\nRAM: 16GB DDR5\nỔ cứng: 512GB SSD\nVGA: RTX 3060 6GB\nMàn hình: 15.6 inch, 144Hz\nBàn phím: RGB" 
@@ -99,7 +95,7 @@ using (var scope = app.Services.CreateScope())
                 Name = "Laptop Acer Nitro 5", 
                 Description = "Intel Core i5, RTX 3050", 
                 Price = 18900000, 
-                ImageUrl = "https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=600&auto=format&fit=crop", 
+                ImageUrl = "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=600&auto=format&fit=crop", 
                 Stock = 5, 
                 CategoryId = catLaptop.Id,
                 Specifications = "CPU: Intel Core i5-11400H\nRAM: 8GB DDR4\nỔ cứng: 512GB SSD\nVGA: RTX 3050 4GB\nMàn hình: 15.6 inch, 144Hz\nTản nhiệt: 2 quạt" 
@@ -131,13 +127,11 @@ using (var scope = app.Services.CreateScope())
                 CategoryId = catAcc.Id,
                 Specifications = "Layout: 65% (68 phím)\nSwitch: Akko CS Red (Linear)\nKeycap: PBT Double-shot\nKết nối: Bluetooth 5.0 / Type-C\nPin: 1800mAh" 
             },
-
-            // --- 10 SẢN PHẨM MỚI THÊM VÀO ---
             new Product { 
                 Name = "Laptop MSI Katana 15", 
                 Description = "Intel Core i7, RTX 4060", 
                 Price = 26990000, 
-                ImageUrl = "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=600&auto=format&fit=crop", 
+                ImageUrl = "https://cdnv2.tgdd.vn/mwg-static/tgdd/Products/Images/44/338000/msi-katana-15-b13vek-i5-2416vn-1-638827272313888167.jpg", // ĐÃ SỬA LINK ẢNH
                 Stock = 8, 
                 CategoryId = catLaptop.Id,
                 Specifications = "CPU: Intel Core i7-13620H\nRAM: 16GB DDR5\nỔ cứng: 1TB SSD\nVGA: RTX 4060 8GB\nMàn hình: 15.6 inch, 144Hz" 
@@ -182,7 +176,7 @@ using (var scope = app.Services.CreateScope())
                 Name = "Màn hình ASUS TUF 24 inch", 
                 Description = "165Hz, 1ms", 
                 Price = 3890000, 
-                ImageUrl = "https://images.unsplash.com/photo-1527443195645-1133f7f28990?q=80&w=600&auto=format&fit=crop", 
+                ImageUrl = "https://images.unsplash.com/photo-1616763355548-1b606f439f86?q=80&w=600&auto=format&fit=crop", 
                 Stock = 12, 
                 CategoryId = catAcc.Id,
                 Specifications = "Kích thước: 24 inch\nTấm nền: IPS\nTần số: 165Hz\nĐộ phân giải: 1920x1080\nChống xé hình: FreeSync Premium" 
@@ -191,7 +185,7 @@ using (var scope = app.Services.CreateScope())
                 Name = "Ghế công thái học Sihoo M57", 
                 Description = "Bảo vệ cột sống", 
                 Price = 4500000, 
-                ImageUrl = "https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?q=80&w=600&auto=format&fit=crop", 
+                ImageUrl = "https://product.hstatic.net/200000722513/product/45821_ghe_sih_m57_d_75c125f4308247cba05f209be4719a05_f4cb64be0ff74f6fa099ab79c2738fd9.jpg", // ĐÃ SỬA LINK ẢNH
                 Stock = 7, 
                 CategoryId = catAcc.Id,
                 Specifications = "Chất liệu: Lưới thoáng khí\nTựa lưng: Công thái học\nTay vịn: 3D\nChịu tải: 150kg" 
@@ -218,7 +212,7 @@ using (var scope = app.Services.CreateScope())
                 Name = "Lót chuột Logitech G840", 
                 Description = "Lót chuột cỡ lớn", 
                 Price = 590000, 
-                ImageUrl = "https://images.unsplash.com/photo-1616422285623-12f378bea7d5?q=80&w=600&auto=format&fit=crop", 
+                ImageUrl = "https://resource.logitech.com/content/dam/gaming/en/products/g840/g840-gallery-3-new.png", 
                 Stock = 40, 
                 CategoryId = catAcc.Id,
                 Specifications = "Kích thước: 900 x 400 x 3 mm\nBề mặt: Vải mịn\nĐế: Cao su chống trượt" 

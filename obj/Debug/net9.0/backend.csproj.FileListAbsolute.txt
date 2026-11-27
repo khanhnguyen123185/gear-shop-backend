@@ -152,3 +152,4 @@ D:\do-an-web\backend\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
 D:\do-an-web\backend\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 D:\do-an-web\backend\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
 D:\do-an-web\backend\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+D:\do-an-web\backend\obj\Debug\net9.0\backend.sourcelink.json
